@@ -107,51 +107,63 @@ user_problem_statement: "Create an idea logger app in notion style that lets use
 backend:
   - task: "Create Idea Data Model"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented Idea model with id, title, content, category, tags, archived, created_at, updated_at fields"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Idea data model working correctly. Successfully created ideas with all required fields (id, title, content, category, tags, archived, created_at, updated_at). UUID generation working properly. All field types validated."
 
   - task: "CRUD Operations for Ideas"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented POST /api/ideas, GET /api/ideas, GET /api/ideas/{id}, PUT /api/ideas/{id}, DELETE /api/ideas/{id} (archive), POST /api/ideas/{id}/unarchive"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: All CRUD operations working perfectly. POST /api/ideas creates ideas with proper UUID. GET /api/ideas retrieves all ideas. GET /api/ideas/{id} fetches specific ideas. PUT /api/ideas/{id} updates successfully. DELETE /api/ideas/{id} archives (soft delete). POST /api/ideas/{id}/unarchive restores archived ideas. All endpoints return proper HTTP status codes and JSON responses."
 
   - task: "Search Functionality"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/ideas/search with text search in title, content, and tags"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Search functionality working excellently after fixing route ordering issue. GET /api/ideas/search works with case-insensitive regex search across title, content, and tags. Supports archived parameter and limit parameter. Returns proper JSON array of matching ideas. Fixed FastAPI route conflict by moving search route before parameterized routes."
 
   - task: "Tag and Category Management"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented GET /api/tags and GET /api/categories endpoints with aggregation"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Tag and category management working perfectly. GET /api/tags returns all unique tags with counts using MongoDB aggregation. GET /api/categories returns all unique categories with counts. Both endpoints properly exclude archived ideas from counts. Filtering by category and tag parameters in GET /api/ideas works correctly."
 
 frontend:
   - task: "Notion-style UI Layout"
