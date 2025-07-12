@@ -112,6 +112,29 @@ async def get_ideas(
     ideas = await db.ideas.find(filter_query).sort("updated_at", -1).limit(limit).to_list(limit)
     return [Idea(**idea) for idea in ideas]
 
+@api_router.get("/ideas/search")
+async def search_ideas(
+    q: str = Query(..., description="Search query"),
+    archived: bool = Query(False, description="Include archived ideas"),
+    limit: int = Query(50, description="Maximum number of results")
+):
+    """Search ideas by title and content"""
+    # Build search filter
+    filter_query = {
+        "$or": [
+            {"title": {"$regex": q, "$options": "i"}},
+            {"content": {"$regex": q, "$options": "i"}},
+            {"tags": {"$regex": q, "$options": "i"}}
+        ]
+    }
+    
+    if not archived:
+        filter_query["archived"] = {"$ne": True}
+    
+    # Search in database
+    ideas = await db.ideas.find(filter_query).sort("updated_at", -1).limit(limit).to_list(limit)
+    return [Idea(**idea) for idea in ideas]
+
 @api_router.get("/ideas/{idea_id}", response_model=Idea)
 async def get_idea(idea_id: str):
     """Get a specific idea by ID"""
@@ -164,29 +187,6 @@ async def unarchive_idea(idea_id: str):
         raise HTTPException(status_code=404, detail="Idea not found")
     
     return {"message": "Idea unarchived successfully"}
-
-@api_router.get("/ideas/search")
-async def search_ideas(
-    q: str = Query(..., description="Search query"),
-    archived: bool = Query(False, description="Include archived ideas"),
-    limit: int = Query(50, description="Maximum number of results")
-):
-    """Search ideas by title and content"""
-    # Build search filter
-    filter_query = {
-        "$or": [
-            {"title": {"$regex": q, "$options": "i"}},
-            {"content": {"$regex": q, "$options": "i"}},
-            {"tags": {"$regex": q, "$options": "i"}}
-        ]
-    }
-    
-    if not archived:
-        filter_query["archived"] = {"$ne": True}
-    
-    # Search in database
-    ideas = await db.ideas.find(filter_query).sort("updated_at", -1).limit(limit).to_list(limit)
-    return [Idea(**idea) for idea in ideas]
 
 @api_router.get("/tags")
 async def get_all_tags():
