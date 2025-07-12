@@ -222,14 +222,16 @@ metadata:
 
 test_plan:
   current_focus:
-    - "CRUD Operations for Ideas"
-    - "Search Functionality"
     - "Notion-style UI Layout"
     - "CRUD Operations Frontend"
+    - "Search and Filter UI"
+    - "Tag Management UI"
   stuck_tasks: []
-  test_all: true
+  test_all: false
   test_priority: "high_first"
 
 agent_communication:
   - agent: "main"
     message: "Created complete idea logger app with backend API and frontend UI. Need to test all CRUD operations, search functionality, and UI interactions. Backend uses MongoDB with proper data models and search capabilities. Frontend has Notion-style design with sidebar filters and modal forms."
+  - agent: "testing"
+    message: "✅ BACKEND TESTING COMPLETED: All backend API endpoints tested and working perfectly. Fixed critical route ordering issue in search functionality. All 23 test cases passed (100% success rate). Backend API is fully functional with proper CRUD operations, search, filtering, archiving, and metadata endpoints. Ready for frontend testing or deployment."
